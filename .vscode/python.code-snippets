@@ -45,6 +45,33 @@
 		],
 		"description": "空白区切りの値を1行読み込む AtCoder 用テンプレート"
 	},
+	"Board Input": {
+		"scope": "python",
+		"prefix": "_read_board",
+		"body": [
+			"def read_board(height, offset=0, type=list, cast=str, split=False):",
+			"    \"\"\"",
+			"    height 行の盤面を読み込み、各行を type でまとめたリストを返す。",
+			"",
+			"    入力例       呼び出し方",
+			"    .#.#        read_board(H)",
+			"    0123        read_board(H, cast=int)",
+			"    10 20 30    read_board(H, cast=int, split=True)",
+			"    a b c       read_board(H, split=True)",
+			"    \"\"\"",
+			"    board = []",
+			"    for _ in range(height):",
+			"        line = input()",
+			"        cells = line.split() if split else line.strip()",
+			"        values = (cast(x) - offset if cast is int else cast(x) for x in cells)",
+			"        board.append(type(values))",
+			"    return board",
+			"",
+			"",
+			"$0board = read_board(H)"
+		],
+		"description": "文字単位または空白区切りで盤面を読み込む AtCoder 用テンプレート"
+	},
 	"itertools accumulate": {
 		"scope": "python",
 		"prefix": "_itertools_accumulate",
