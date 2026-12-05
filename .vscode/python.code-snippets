@@ -72,6 +72,19 @@
 		],
 		"description": "文字単位または空白区切りで盤面を読み込む AtCoder 用テンプレート"
 	},
+	"Grid Directions": {
+		"scope": "python",
+		"prefix": "_directions",
+		"body": [
+			"DIRECTIONS = [",
+			"    (-1, 0),  # U",
+			"    (+1, 0),  # D",
+			"    (0, -1),  # L",
+			"    (0, +1),  # R",
+			"]"
+		],
+		"description": "盤面の上下左右への移動量（行、列）を上・下・左・右の順に定義する"
+	},
 	"itertools accumulate": {
 		"scope": "python",
 		"prefix": "_itertools_accumulate",
