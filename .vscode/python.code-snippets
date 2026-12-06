@@ -89,9 +89,11 @@
 		"scope": "python",
 		"prefix": "_itertools_accumulate",
 		"body": [
-			"from itertools import accumulate"
+			"from itertools import accumulate",
+			"",
+			"accs = list(accumulate(A, initial=0))"
 		],
-		"description": "itertools.accumulate をインポート"
+		"description": "A の累積和を先頭が 0 のリストとして accs に格納する"
 	},
 	"itertools combinations": {
 		"scope": "python",
