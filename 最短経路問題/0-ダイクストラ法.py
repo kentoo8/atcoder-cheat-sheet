@@ -11,22 +11,14 @@ def read_values(offset=0, type=list, cast=int):
     return type(values)
 
 
-def dijkstra(graph, start_vertex, goal_vertex):
+def dijkstra(graph, start_vertex):
     """
-    ダイクストラ法を用いて、始点から終点までの最短距離を求める。
+    非負整数の重み付きグラフについて、start_vertex から各頂点への最短距離のリストを返す。
 
-    Args:
-        graph: 隣接リスト。graph[u] は頂点uから出る辺の
-            (距離 dist, 行き先 v) のリスト。頂点番号は 0, 1, ..., len(graph) - 1.
-        start_vertex: 始点の頂点番号。
-        goal_vertex: 終点の頂点番号。
+    graph[u] は頂点uから出る辺の
+            (距離 dist, 行き先 v) のリスト。
 
-    Returns:
-        始点から終点までの最短距離。到達不能の場合は-1。
-
-    計算量: O(V + E log(E + 1))。Vは頂点数、Eは辺数。
-    注: グラフの辺の重みは非負であることが必要。
-    注: グラフの辺の重みが全て同じ場合は、BFS を用いると計算量 O(V + E) で求められる。
+    計算量: O(V + E log(E + 1))
     """
     n_vertices = len(graph)
 
@@ -51,8 +43,7 @@ def dijkstra(graph, start_vertex, goal_vertex):
                 dists[next_v] = dist + next_dist
                 heappush(heap, (dist + next_dist, next_v))
 
-    ans = dists[goal_vertex]
-    return ans if ans < INF else -1
+    return dists
 
 
 n_vertices, n_edges = read_values()
@@ -66,6 +57,7 @@ for _ in range(n_edges):
 
 start = 0
 goal = n_vertices - 1
-ans = dijkstra(graph, start, goal)
 
+dists = dijkstra(graph, start)
+ans = dists[goal]
 print(ans)
