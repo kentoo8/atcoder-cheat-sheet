@@ -13,12 +13,7 @@ AtCoder用の個人チートシートです。Pythonのコード例、学習メ�
 
 [uv](https://docs.astral.sh/uv/getting-started/installation/) をインストールし、クローンしたリポジトリで実行します。初回は uv がプロジェクトの `.venv` を作り、`uv.lock` に沿って依存ライブラリをインストールします。
 
-各フォルダのコード例も同じように実行できます。
-
-```sh
-cd セグメント木
-uv run python 0.py < 0-input.txt
-```
+コード例を実行するには、対象のフォルダで `uv run python` にファイル名を渡します。対応する入力ファイルがある場合は、上の例と同様に `<` で指定します。
 
 VS Code で補完やデバッグに使う Python は、初回実行後に **Python: Select Interpreter** でプロジェクトの `.venv` を選びます。
 
@@ -28,7 +23,7 @@ VS Code で補完やデバッグに使う Python は、初回実行後に **Pyth
 年に1回を目安に、また Python や PyPy の環境更新のお知らせが出たときに、使っているライブラリのバージョンを確認します。
 [AtCoder の重要な告知](https://atcoder.jp/important-posts?lang=ja)
 
-AtCoder 側で使っているライブラリのバージョンが変わったら、`pyproject.toml` の指定を合わせて、上のサンプルを実行します。
+AtCoder 側で使っているライブラリのバージョンが変わったら、`pyproject.toml` の指定を合わせて、そのライブラリを使うコード例を実行します。
 そのとき uv が `uv.lock` も更新するので、両方のファイルをコミットします。
 
 ## License
