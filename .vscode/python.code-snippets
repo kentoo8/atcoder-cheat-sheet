@@ -72,6 +72,26 @@
 		],
 		"description": "文字単位または空白区切りで盤面を読み込む AtCoder 用テンプレート"
 	},
+	"Binary Digits": {
+		"scope": "python",
+		"prefix": "_bin",
+		"body": [
+			"def bin_(x: int, reverse: bool = False) -> list[int]:",
+			"    \"\"\"",
+			"    非負整数 x の2進表記を整数のリストとして返す。",
+			"",
+			"    例:",
+			"        bin_(6)               => [1, 1, 0]",
+			"        bin_(6, reverse=True) => [0, 1, 1]",
+			"    \"\"\"",
+			"    s = format(x, \"b\")",
+			"    bits = [int(char) for char in s]",
+			"    if reverse:",
+			"        return bits[::-1]",
+			"    return bits"
+		],
+		"description": "非負整数のビット列を返す。reverse=True で下位ビットから並べる"
+	},
 	"Grid Directions": {
 		"scope": "python",
 		"prefix": "_directions",
