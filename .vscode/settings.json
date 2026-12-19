@@ -3,5 +3,7 @@
         "PIE790",
         "SIM102",
         "SIM114"
-    ]
+    ],
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
 }
