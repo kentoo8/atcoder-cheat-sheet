@@ -1,4 +1,7 @@
 # 参照元（コード・スニペット）: https://github.com/kentoo8/atcoder-cheat-sheet
+import sys
+
+input = sys.stdin.readline
 
 
 def read_values(offset=0, type=list, cast=int):
