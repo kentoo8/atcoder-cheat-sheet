@@ -174,6 +174,29 @@
 		],
 		"description": "itertools.permutations をインポート"
 	},
+	"itertools powerset": {
+		"scope": "python",
+		"prefix": "_itertools_powerset",
+		"body": [
+			"from itertools import chain, combinations",
+			"",
+			"",
+			"def powerset(iterable):",
+			"    \"\"\"",
+			"    全ての部分集合を要素数の昇順に列挙する。",
+			"",
+			"    powerset([0, 1, 2])",
+			"    => (), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)",
+			"    \"\"\"",
+			"    s = list(iterable)",
+			"    return chain.from_iterable(combinations(s, r) for r in range(len(s) + 1))",
+			"",
+			"",
+			"for pattern in powerset(range(${1:N})):",
+			"    $0pass"
+		],
+		"description": "冪集合・部分集合の全列挙。選択した要素をタプルとして取得する"
+	},
 	"itertools product": {
 		"scope": "python",
 		"prefix": "_itertools_product",
