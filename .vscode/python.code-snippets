@@ -154,25 +154,42 @@
 		"scope": "python",
 		"prefix": "_itertools_combinations",
 		"body": [
-			"from itertools import combinations"
+			"from itertools import combinations",
+			"",
+			"# 組合せ（順序なし・同じ位置の再選択なし）",
+			"# combinations('ABC', 2) => AB, AC, BC",
+			"# combinations(range(N), 2) => 0 <= i < j < N",
+			"for pattern in combinations(A$1, ${2:K}):",
+			"    $0pass"
 		],
-		"description": "itertools.combinations をインポート"
+		"description": "組合せ nCk。順序を区別せず K 個選ぶ。ペア全探索"
 	},
 	"itertools pairwise": {
 		"scope": "python",
 		"prefix": "_itertools_pairwise",
 		"body": [
-			"from itertools import pairwise"
+			"from itertools import pairwise",
+			"",
+			"# 隣接する2要素を列挙",
+			"# pairwise('ABCD') => AB, BC, CD",
+			"for a, b in pairwise(A$1):",
+			"    $0pass"
 		],
-		"description": "itertools.pairwise をインポート"
+		"description": "隣接する2要素のペアを列挙。差分・大小関係の判定"
 	},
 	"itertools permutations": {
 		"scope": "python",
 		"prefix": "_itertools_permutations",
 		"body": [
-			"from itertools import permutations"
+			"from itertools import permutations",
+			"",
+			"# 順列（順序あり・同じ位置の再選択なし）",
+			"# permutations('ABC', 2) => AB, AC, BA, BC, CA, CB",
+			"# permutations(A) => 全要素の並べ替え",
+			"for pattern in permutations(A$1):",
+			"    $0pass"
 		],
-		"description": "itertools.permutations をインポート"
+		"description": "順列 nPk。順序を区別して K 個選ぶ。並べ替え全探索"
 	},
 	"itertools powerset": {
 		"scope": "python",
@@ -201,9 +218,18 @@
 		"scope": "python",
 		"prefix": "_itertools_product",
 		"body": [
-			"from itertools import product"
+			"from itertools import product",
+			"",
+			"# 直積・重複順列",
+			"# product(A, B)                 => A × B",
+			"# product('AB', repeat=2)       => AA, AB, BA, BB",
+			"# product(range(K), repeat=N)   => K進数全探索",
+			"# product('UDLR', repeat=N)     => N手の行動列全探索",
+			"# product([0, 1], repeat=N)     => bit全探索",
+			"for pattern in product([0, 1]$1, repeat=${2:N}):",
+			"    $0pass"
 		],
-		"description": "itertools.product をインポート"
+		"description": "直積・重複順列・bit全探索・部分集合・K進数全探索。repeat で繰り返し回数を指定"
 	},
 	"bisect bisect_left": {
 		"scope": "python",
