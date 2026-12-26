@@ -45,6 +45,19 @@
 		],
 		"description": "空白区切りの値を1行読み込む AtCoder 用テンプレート"
 	},
+	"Rows Input": {
+		"scope": "python",
+		"prefix": "_read_rows",
+		"body": [
+			"def read_rows(n_rows, offset=0, type=tuple, cast=int):",
+			"    \"\"\"空白区切りの値を n_rows 行読み込み、各行を type でまとめたリストを返す\"\"\"",
+			"    return [read_values(offset, type, cast) for _ in range(n_rows)]",
+			"",
+			"",
+			"$0rows = read_rows(N)"
+		],
+		"description": "空白区切りの複数行を読み込む。辺・座標・区間・クエリなど。read_values に依存"
+	},
 	"Board Input": {
 		"scope": "python",
 		"prefix": "_read_board",
@@ -91,6 +104,44 @@
 			"    return bits"
 		],
 		"description": "非負整数のビット列を返す。reverse=True で下位ビットから並べる"
+	},
+	"Build Graph": {
+		"scope": "python",
+		"prefix": "_build_graph",
+		"body": [
+			"def build_graph(n_vertices, edges, directed=False):",
+			"    \"\"\"辺 (u, v) の列から、重みなしグラフの隣接リストを構築する\"\"\"",
+			"    graph = [[] for _ in range(n_vertices)]",
+			"",
+			"    for u, v in edges:",
+			"        graph[u].append(v)",
+			"        if not directed:",
+			"            graph[v].append(u)",
+			"",
+			"    return graph",
+			"",
+			"",
+			"$0graph = build_graph(N, edges)"
+		],
+		"description": "辺リストから重みなしグラフの隣接リストを構築する。有向・無向対応"
+	},
+	"Read Graph": {
+		"scope": "python",
+		"prefix": "_read_graph",
+		"body": [
+			"def read_graph(n_vertices, n_edges, offset=0, directed=False):",
+			"    \"\"\"標準入力から重みなしグラフを隣接リストとして読み込む\"\"\"",
+			"    graph = [[] for _ in range(n_vertices)]",
+			"",
+			"    for _ in range(n_edges):",
+			"        u, v = read_values(offset)",
+			"        graph[u].append(v)",
+			"        if not directed:",
+			"            graph[v].append(u)",
+			"",
+			"    return graph"
+		],
+		"description": "標準入力から重みなしグラフの隣接リストを読み込む。有向・無向対応。read_values に依存"
 	},
 	"Grid Directions": {
 		"scope": "python",
