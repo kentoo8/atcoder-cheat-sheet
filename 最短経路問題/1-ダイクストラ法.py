@@ -11,7 +11,7 @@ def read_values(offset=0, type=list, cast=int):
     return type(values)
 
 
-def dijkstra(graph, start_vertex):
+def dijkstra_shortest_distances(graph, start_vertex):
     """
     非負整数の重み付きグラフについて、start_vertex から各頂点への最短距離のリストを返す。
 
@@ -58,6 +58,6 @@ for _ in range(n_edges):
 start = 0
 goal = n_vertices - 1
 
-dists = dijkstra(graph, start)
+dists = dijkstra_shortest_distances(graph, start)
 ans = dists[goal]
 print(ans)
