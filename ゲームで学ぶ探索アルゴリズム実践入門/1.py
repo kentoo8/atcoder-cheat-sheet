@@ -4,6 +4,7 @@
 # ゲーム終了時の合計スコアを最大化する初期配置を探索する。
 
 
+import math
 import random
 from collections.abc import Callable, Iterable
 from copy import deepcopy
@@ -16,6 +17,7 @@ type Direction = tuple[int, int]
 type Board = list[list[int]]
 type Placement = tuple[Position, ...]
 
+EPS = 1e-8
 
 DIRECTIONS: dict[Action, Direction] = {
     "R": (0, +1),
@@ -238,12 +240,95 @@ def play_hill_climb(
     return best_score, best_placement
 
 
-for min_score_diff in (+1, 0, -1, -3, -5, -10):
-    print(f"=== {(H, W)=}, {N_POSITIONS=}, {END_TURN=}, {min_score_diff=} ===")
-    print(play_hill_climb(1, min_score_diff))
-    print(play_hill_climb(10, min_score_diff))
-    print(play_hill_climb(100, min_score_diff))
-    print(play_hill_climb(1000, min_score_diff))
-    print(play_hill_climb(10000, min_score_diff))
-    print(play_hill_climb(100000, min_score_diff))
+# print("\n■山登り法")
+# for min_score_diff in (+1, 0, -1, -3, -5, -10):
+#     print(f"=== {min_score_diff=}, {(H, W)=}, {N_POSITIONS=}, {END_TURN=}===")
+#     print(play_hill_climb(1, min_score_diff))
+#     print(play_hill_climb(10, min_score_diff))
+#     print(play_hill_climb(100, min_score_diff))
+#     print(play_hill_climb(1000, min_score_diff))
+#     print(play_hill_climb(10000, min_score_diff))
+#     print(play_hill_climb(100000, min_score_diff))
+#     print()
+
+
+# 焼きなまし法
+def _temperature_log(
+    step: int,
+    n_steps: int,
+    c: float = 1.0,
+) -> float:
+    return c / math.log(2 + step)
+
+
+def _temperature_linear(
+    step: int,
+    n_steps: int,
+    T_start: float = 10.0,
+    T_end: float = 1.0,
+) -> float:
+    return T_start + (T_end - T_start) * (step / n_steps)
+
+
+def _accept_step(score_diff: int, temperature: float = 1.0) -> bool:
+    if score_diff > 0:
+        return True
+
+    p = math.exp(score_diff / (temperature + EPS))
+    return random.uniform(0, 1) < p
+
+
+def play_anealing(
+    n_steps: int = 1000,
+    temperature_fn: Callable[..., float] = _temperature_log,
+    *temperature_args: float,
+    print_score_update: bool = False,
+):
+    placement = get_random_placement(n_positions=N_POSITIONS)
+    state = get_initial_state(initial_board, placement)
+    score = evaluate(state)
+
+    best_placement = placement
+    best_score = score
+
+    for step in range(n_steps):
+        neighbor_placement = get_neighbor_placement(placement)
+        neighbor_state = get_initial_state(initial_board, neighbor_placement)
+        neighbor_score = evaluate(neighbor_state)
+
+        score_diff = neighbor_score - score
+        temperature = temperature_fn(step, n_steps, *temperature_args)
+
+        if _accept_step(score_diff, temperature):
+            placement, score = neighbor_placement, neighbor_score
+
+            if score > best_score:
+                best_placement, best_score = placement, score
+                if print_score_update:
+                    print(f"Score updated! {best_score}")
+    return best_score, best_placement
+
+
+N_STEPS_LIST = (1, 10, 100, 1000, 10000, 100000)
+
+
+print("\n■焼きなまし法（対数冷却）")
+for c in (1.0, 3.0, 5.0, 10.0, 100.0):
+    print(f"=== {c=}, {(H, W)=}, {N_POSITIONS=}, {END_TURN=} ===")
+    for n_steps in N_STEPS_LIST:
+        print(play_anealing(n_steps, _temperature_log, c))
+    print()
+
+
+print("\n■焼きなまし法（線形冷却）")
+for T_start, T_end in (
+    (3.0, 0.1),
+    (5.0, 0.1),
+    (10.0, 0.1),
+    (10.0, 1.0),
+    (20.0, 1.0),
+):
+    print(f"=== {T_start=}, {T_end=}, {(H, W)=}, {N_POSITIONS=}, {END_TURN=} ===")
+    for n_steps in N_STEPS_LIST:
+        print(play_anealing(n_steps, _temperature_linear, T_start, T_end))
     print()
